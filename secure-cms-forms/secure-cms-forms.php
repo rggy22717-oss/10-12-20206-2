@@ -51,6 +51,8 @@ final class SCF_Secure_Forms {
             $message = '<p class="scf-notice scf-error" role="alert">Не пройдена проверка CAPTCHA. Повторите попытку.</p>';
         } elseif ($status === 'limit') {
             $message = '<p class="scf-notice scf-error" role="alert">Слишком много отправок. Попробуйте позднее.</p>';
+        } elseif ($status === 'mail') {
+            $message = '<p class="scf-notice scf-error" role="alert">Не удалось отправить уведомление. Повторите попытку позднее.</p>';
         }
         ob_start();
         echo $message; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed internal HTML strings only.
@@ -137,7 +139,7 @@ final class SCF_Secure_Forms {
         $sent = wp_mail($to, $subject, $body, $headers);
         if (!$sent) {
             delete_transient($rate_key);
-            self::redirect_status('invalid');
+            self::redirect_status('mail');
         }
         self::redirect_status('success');
     }
@@ -152,9 +154,16 @@ final class SCF_Secure_Forms {
 
     public static function sanitize_options($input): array {
         $input = is_array($input) ? $input : [];
+        $site_key = isset($input['captcha_site_key']) ? sanitize_text_field($input['captcha_site_key']) : '';
+        $secret_key = isset($input['captcha_secret_key']) ? sanitize_text_field($input['captcha_secret_key']) : '';
+        // Keep the integration either fully configured or fully disabled.
+        if ($site_key === '' || $secret_key === '') {
+            $site_key = '';
+            $secret_key = '';
+        }
         return [
-            'captcha_site_key' => isset($input['captcha_site_key']) ? sanitize_text_field($input['captcha_site_key']) : '',
-            'captcha_secret_key' => isset($input['captcha_secret_key']) ? sanitize_text_field($input['captcha_secret_key']) : '',
+            'captcha_site_key' => $site_key,
+            'captcha_secret_key' => $secret_key,
             'notify_email' => isset($input['notify_email']) ? sanitize_email($input['notify_email']) : get_option('admin_email')
         ];
     }
