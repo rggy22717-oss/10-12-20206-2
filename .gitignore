@@ -1,0 +1,8 @@
+wp-config.php
+.env
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/
+.phpunit.cache/

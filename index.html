@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secure CMS Forms</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--blue:#174ea6;--line:#d9e1ec;--bg:#f4f7fb}*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}header{background:#102a56;color:white;padding:42px 22px}main{max-width:980px;margin:26px auto;padding:0 18px}h1{font-size:clamp(2rem,5vw,3.1rem);margin:12px 0}.lead{max-width:760px;color:#e5edff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}article{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}a{color:var(--blue);font-weight:650}.tag{display:inline-block;padding:4px 10px;border-radius:99px;background:#e8f5e9;color:#14532d;font-size:.85rem}code{background:#eef3fa;padding:2px 6px;border-radius:4px}footer{max-width:980px;margin:28px auto;padding:20px;color:#52627a}
+</style></head><body><header><main><span class="tag">Учебный проект · тема 3.2.66</span><h1>Проверка защищённых форм CMS</h1><p class="lead">Практический модуль для WordPress: корректная отправка, проверка обязательных полей, email, CAPTCHA и CSRF nonce. Испытания выполняются только в учебной среде.</p></main></header>
+<main><h2>Материалы проекта</h2><section class="grid">
+<article><h3>WordPress-плагин</h3><p>Форма с серверной валидацией, nonce, honeypot и ограничением частоты.</p><a href="secure-cms-forms/secure-cms-forms.php">Исходный PHP</a></article>
+<article><h3>Тест-кейсы</h3><p>Обязательные и дополнительные сценарии проверки.</p><a href="docs/test-cases.md">Открыть сценарии</a></article>
+<article><h3>План тестирования</h3><p>Подготовка среды, порядок испытаний и критерии.</p><a href="docs/test-plan.md">Открыть план</a></article>
+<article><h3>Шаблон отчёта</h3><p>Ожидаемые и фактические результаты, статусы и замечания.</p><a href="docs/report-template.md">Открыть отчёт</a></article>
+<article><h3>Инструкция</h3><p>Установка и настройка формы в WordPress.</p><a href="README.md">Открыть README</a></article></section>
+<h2>Как открыть форму</h2><p>После установки и активации плагина добавьте на страницу блок «Шорткод» со значением <code>[secure_cms_form]</code>. Форма и серверная защита работают внутри WordPress; эта HTML-страница служит навигацией по исходникам и документации.</p>
+<h2>Важно</h2><p>Не используйте реальные персональные данные. CAPTCHA считается включённой только после настройки обоих ключей. Не публикуйте секреты и токены.</p></main><footer>Secure CMS Forms · учебная среда.</footer></body></html>
